@@ -15,7 +15,7 @@ const SignUp = () => {
         // const email = formData.get('email')
         // const password = formData.get('password')
         console.log(email, password, user)
-        const userProfile = { user, password }
+        const userProfile = { ...user, password }
         // create user in the firebase
         createUser(email, password)
             .then((result) => {
