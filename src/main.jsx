@@ -8,6 +8,10 @@ import Home from './components/Home.jsx'
 import addCoffee from './components/addCoffee.jsx'
 import updateCoffee from './components/updateCoffee.jsx'
 import CoffeeDetails from './components/CoffeeDetails.jsx'
+import signUp from './components/signUp.jsx'
+import signIn from './components/signIn.jsx'
+import AuthProvider from '../public/context/AuthProvider.jsx'
+import { AuthContext } from '../public/context/AuthContext.jsx'
 
 const router = createBrowserRouter([
   {
@@ -33,6 +37,14 @@ const router = createBrowserRouter([
         path:'coffee_details/:id',
         loader:({params}) => fetch(`http://localhost:3000/coffees/${params.id}`),
         Component:CoffeeDetails
+      },
+      {
+        path:'signup',
+        Component: signUp
+      },
+      {
+        path:'signin',
+        Component: signIn
       }
     ]
   }
@@ -40,6 +52,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router}/>
+    <AuthProvider>
+      <RouterProvider router={router}/>
+    </AuthProvider>
   </StrictMode>,
 )
